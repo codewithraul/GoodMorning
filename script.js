@@ -198,16 +198,37 @@ heart.addEventListener("click", () => {
 
 const music = document.getElementById("music");
 
-function startMusic() {
-    music.volume = 0.3;
-    music.play().catch(() => {});
-    document.removeEventListener("click", startMusic);
-    document.removeEventListener("touchstart", startMusic);
+let started = false;
+
+function playMusic(){
+
+    if(started) return;
+
+    started = true;
+
+    music.volume = 0;
+
+    music.play().catch(()=>{});
+
+    let volume = 0;
+
+    const fade = setInterval(()=>{
+
+        volume += 0.05;
+
+        if(volume >= 0.35){
+
+            volume = 0.35;
+
+            clearInterval(fade);
+
+        }
+
+        music.volume = volume;
+
+    },200);
+
 }
-
-document.addEventListener("click", startMusic);
-document.addEventListener("touchstart", startMusic);
-
 /*=========================================
             FLOATING HEARTS
 =========================================*/

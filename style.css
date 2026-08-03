@@ -1,0 +1,841 @@
+/*==============================
+        RESET
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+/*==============================
+        BACKGROUND
+==============================*/
+
+body{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    180deg,
+
+    #FFF9F1 0%,
+
+    #FFE6C7 40%,
+
+    #FFD39B 100%
+
+    );
+
+    position:relative;
+
+}
+
+/*==============================
+        SKY
+==============================*/
+
+.sky{
+
+position:absolute;
+inset:0;
+
+background:
+
+radial-gradient(circle at top,
+
+rgba(255,255,255,.8),
+
+transparent 55%);
+
+animation:
+
+skyMove 10s ease-in-out infinite alternate;
+
+}
+
+@keyframes skyMove{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.1);
+
+}
+
+}
+
+/*==============================
+          SUN
+==============================*/
+
+.sun{
+
+position:absolute;
+
+top:8%;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:170px;
+height:170px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(circle,
+
+#FFF9C4,
+
+#FFD66B,
+
+#FFB547);
+
+filter:blur(2px);
+
+box-shadow:
+
+0 0 40px #FFD870,
+
+0 0 90px rgba(255,215,120,.5),
+
+0 0 150px rgba(255,180,80,.35);
+
+animation:
+
+sunFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes sunFloat{
+
+0%{
+
+transform:
+translateX(-50%)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+translateX(-50%)
+translateY(-10px);
+
+}
+
+100%{
+
+transform:
+translateX(-50%)
+translateY(0);
+
+}
+
+}
+
+/*==============================
+          CLOUD
+==============================*/
+
+.cloud{
+
+position:absolute;
+
+background:
+
+rgba(255,255,255,.65);
+
+border-radius:100px;
+
+filter:blur(2px);
+
+}
+
+.cloud::before,
+.cloud::after{
+
+content:"";
+
+position:absolute;
+
+background:inherit;
+
+border-radius:50%;
+
+}
+
+.cloud::before{
+
+width:70px;
+height:70px;
+
+left:20px;
+top:-30px;
+
+}
+
+.cloud::after{
+
+width:90px;
+height:90px;
+
+right:20px;
+top:-40px;
+
+}
+
+.c1{
+
+width:170px;
+height:55px;
+
+top:14%;
+left:-220px;
+
+animation:
+
+cloud1 45s linear infinite;
+
+}
+
+.c2{
+
+width:130px;
+height:45px;
+
+top:28%;
+left:-250px;
+
+animation:
+
+cloud2 60s linear infinite;
+
+}
+
+.c3{
+
+width:200px;
+height:60px;
+
+top:20%;
+left:-350px;
+
+animation:
+
+cloud3 75s linear infinite;
+
+}
+
+@keyframes cloud1{
+
+to{
+
+transform:
+translateX(calc(100vw + 500px));
+
+}
+
+}
+
+@keyframes cloud2{
+
+to{
+
+transform:
+translateX(calc(100vw + 600px));
+
+}
+
+}
+
+@keyframes cloud3{
+
+to{
+
+transform:
+translateX(calc(100vw + 700px));
+
+}
+
+}
+
+/*==============================
+          CARD
+==============================*/
+
+.card{
+
+position:relative;
+
+width:min(90%,430px);
+
+padding:45px 35px;
+
+border-radius:34px;
+
+background:
+
+rgba(255,255,255,.18);
+
+backdrop-filter:
+
+blur(22px);
+
+border:
+
+1px solid rgba(255,255,255,.35);
+
+box-shadow:
+
+0 25px 70px rgba(0,0,0,.15),
+
+inset 0 1px rgba(255,255,255,.5);
+
+overflow:hidden;
+
+text-align:center;
+
+z-index:5;
+
+animation:
+
+cardAppear .9s ease;
+
+transition:
+
+transform .25s;
+
+}
+
+@keyframes cardAppear{
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(50px)
+scale(.9);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+/*==============================
+      SHINE EFFECT
+==============================*/
+
+.shine{
+
+position:absolute;
+
+top:-120%;
+
+left:-40%;
+
+width:55%;
+
+height:300%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.5),
+
+transparent
+
+);
+
+transform:
+
+rotate(25deg);
+
+animation:
+
+shine 5s linear infinite;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-60%;
+
+}
+
+100%{
+
+left:150%;
+
+}
+
+}
+
+/*==============================
+        EMOJI
+==============================*/
+
+.emoji{
+
+font-size:62px;
+
+animation:
+
+emojiFloat 4s ease-in-out infinite;
+
+}
+
+@keyframes emojiFloat{
+
+50%{
+
+transform:
+
+translateY(-8px);
+
+}
+
+}
+
+/*==============================
+         TITLE
+==============================*/
+
+h1{
+
+margin-top:15px;
+
+font-family:
+
+'Cormorant Garamond',serif;
+
+font-size:46px;
+
+color:#624628;
+
+}
+
+/*==============================
+        MESSAGE
+==============================*/
+
+#typing{
+
+margin-top:25px;
+
+min-height:140px;
+
+line-height:1.9;
+
+font-size:17px;
+
+color:#6F5947;
+
+white-space:pre-line;
+
+}
+/*==============================
+        HEART BUTTON
+==============================*/
+
+#heart{
+
+width:72px;
+height:72px;
+
+margin-top:30px;
+
+border:none;
+
+border-radius:50%;
+
+cursor:pointer;
+
+font-size:30px;
+
+background:rgba(255,255,255,.85);
+
+backdrop-filter:blur(10px);
+
+box-shadow:
+0 15px 35px rgba(255,180,120,.35);
+
+transition:
+transform .25s,
+box-shadow .25s,
+background .25s;
+
+}
+
+#heart:hover{
+
+transform:
+translateY(-5px)
+scale(1.08);
+
+box-shadow:
+0 20px 45px rgba(255,180,120,.45);
+
+background:white;
+
+}
+
+#heart:active{
+
+transform:scale(.92);
+
+}
+
+/*==============================
+        PARTICLES
+==============================*/
+
+#particles{
+
+position:absolute;
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+.particle{
+
+position:absolute;
+
+border-radius:50%;
+
+background:white;
+
+opacity:.55;
+
+animation:particle linear infinite;
+
+}
+
+@keyframes particle{
+
+0%{
+
+transform:
+translateY(110vh)
+scale(0);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:.6;
+
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+scale(1);
+
+opacity:0;
+
+}
+
+}
+
+/*==============================
+        PETALS
+==============================*/
+
+#petals{
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:2;
+
+}
+
+.petal{
+
+position:absolute;
+
+width:16px;
+height:16px;
+
+background:
+
+linear-gradient(
+135deg,
+#FFD6E8,
+#FFF0F6);
+
+border-radius:
+70% 30% 70% 30%;
+
+opacity:.9;
+
+animation:
+petalFall linear infinite;
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:
+translateY(-60px)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translateY(110vh)
+translateX(120px)
+rotate(720deg);
+
+}
+
+}
+
+/*==============================
+          NOISE
+==============================*/
+
+.noise{
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+opacity:.04;
+
+background-image:
+
+radial-gradient(circle,#000 1px,transparent 1px);
+
+background-size:12px 12px;
+
+mix-blend-mode:soft-light;
+
+}
+
+/*==============================
+       FLOATING HEARTS
+==============================*/
+
+.flying-heart{
+
+position:fixed;
+
+font-size:22px;
+
+pointer-events:none;
+
+animation:
+flyHeart 2s linear forwards;
+
+z-index:999;
+
+}
+
+@keyframes flyHeart{
+
+0%{
+
+opacity:1;
+
+transform:
+translateY(0)
+scale(.8);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-180px)
+translateX(var(--x))
+scale(1.8);
+
+}
+
+}
+
+/*==============================
+          RESPONSIVE
+==============================*/
+
+@media(max-width:480px){
+
+.card{
+
+width:92%;
+
+padding:32px 24px;
+
+border-radius:28px;
+
+}
+
+.sun{
+
+width:120px;
+height:120px;
+
+}
+
+h1{
+
+font-size:38px;
+
+}
+
+#typing{
+
+font-size:16px;
+
+line-height:1.8;
+
+min-height:120px;
+
+}
+
+.emoji{
+
+font-size:54px;
+
+}
+
+#heart{
+
+width:64px;
+height:64px;
+
+font-size:26px;
+
+}
+
+}
+
+/*==============================
+      LARGE PHONES
+==============================*/
+
+@media(min-width:481px) and (max-width:768px){
+
+.card{
+
+width:88%;
+
+}
+
+}
+
+/*==============================
+       SMOOTH TEXT
+==============================*/
+
+body{
+
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+
+}
+
+/*==============================
+      CARD GLOW
+==============================*/
+
+.card::after{
+
+content:"";
+
+position:absolute;
+
+inset:-2px;
+
+border-radius:35px;
+
+padding:2px;
+
+background:
+linear-gradient(
+135deg,
+rgba(255,255,255,.55),
+transparent,
+rgba(255,255,255,.35));
+
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+
+mask-composite:exclude;
+
+pointer-events:none;
+
+opacity:.8;
+
+}
+h1 span{
+    color:#F59E0B;
+    text-shadow:
+        0 0 20px rgba(245,158,11,.35);
+}
